@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TheMarker Labels – CRM</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#edf1f5;--sf:#fff;--ink:#16233b;--mu:#5b6a82;--ln:#d6dde7;--ac:#0b6e6e;--aci:#fff;--soft:#e2f1f0;--bad:#b3261e;--good:#15803d;--warn:#b45309;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1724;--sf:#182234;--ink:#e6ecf5;--mu:#9aa9c0;--ln:#2a3750;--ac:#3cc1b8;--aci:#06201f;--soft:#14343a;--bad:#f28b82;--good:#6fd08c;--warn:#f0a95a}}
+:root[data-theme="dark"]{--bg:#0f1724;--sf:#182234;--ink:#e6ecf5;--mu:#9aa9c0;--ln:#2a3750;--ac:#3cc1b8;--aci:#06201f;--soft:#14343a;--bad:#f28b82;--good:#6fd08c;--warn:#f0a95a}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 Heebo,Arial,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:12px}
+h1{font-size:24px;font-weight:800;margin:0 0 4px}h2{font-size:17px;font-weight:700;margin:0 0 10px}
+.chip{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--ac);font-weight:500}
+.chip.warn{color:var(--warn);background:transparent;border:1px solid var(--warn)}
+select,input,textarea,button{font:inherit;color:var(--ink)}
+select,input,textarea{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:7px 10px;max-width:100%}
+nav{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--ln);margin-bottom:16px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer;color:var(--mu);font-weight:500;white-space:nowrap}
+nav button.on{color:var(--ac);border-color:var(--ac);font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.btn{background:var(--ac);color:var(--aci);border:0;border-radius:8px;padding:8px 16px;cursor:pointer;font-weight:700}
+.btn.ghost{background:none;color:var(--ac);border:1px solid var(--ac)}
+.panel{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:16px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-size:26px;font-weight:800;line-height:1.2}.stat span{color:var(--mu);font-size:13.5px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.bar{display:grid;grid-template-columns:110px 1fr 90px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bar i{display:block;height:14px;background:var(--ac);border-radius:4px;min-width:3px}
+.bar em{font-style:normal;color:var(--mu);text-align:left}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--ln);vertical-align:middle}th{color:var(--mu);font-weight:500;font-size:13.5px}
+tr.row{cursor:pointer}tr.row:hover{background:var(--soft)}
+.li{padding:9px 0;border-bottom:1px solid var(--ln)}.li:last-child{border:0}.li small{color:var(--mu);display:block}
+.over{color:var(--bad);font-weight:700}.done{text-decoration:line-through;color:var(--mu)}
+.form{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.form label{display:flex;flex-direction:column;font-size:13px;color:var(--mu);gap:3px}
+.kan{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px}
+.col{background:var(--soft);border-radius:10px;padding:10px;min-height:120px}.col h3{font-size:14.5px;margin:0 0 8px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:9px 10px;margin-bottom:8px;cursor:pointer;width:100%;text-align:right}
+.card small{display:block;color:var(--mu)}
+.ov{position:fixed;inset:0;background:rgba(10,18,30,.55);display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:16px;z-index:20}
+.md{background:var(--bg);border-radius:12px;width:100%;max-width:720px;padding:16px;margin:auto}
+.md .panel{margin-bottom:12px}.top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.empty{color:var(--mu);padding:8px 0}
+.st-w{color:var(--good);font-weight:700}.st-l{color:var(--bad);font-weight:700}
+@media (max-width:560px){.bar{grid-template-columns:80px 1fr 70px}}
+.ban{padding:9px 12px;border-radius:8px;margin-bottom:12px;font-weight:500}.ban.demo{background:#fdecc8;color:#6b4000;border:1px solid #e0a43a}.ban.real{background:var(--soft);color:var(--ac);border:1px solid var(--ac)}
+.rb{display:block;height:10px;background:var(--ac);border-radius:3px;min-width:2px}.mini{width:120px}.pr{display:grid;grid-template-columns:1fr 120px auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln)}.pr.arch{opacity:.6}.note{color:var(--mu);font-size:13px}
+@media (max-width:640px){.pr{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+var TODAY=(function(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)})();
+var STAGES=['חדש','בקשר','ממתין לתגובה','הצעת מחיר','משא ומתן','מעקב עתידי','נסגר – זכייה','נסגר – הפסד'];
+var QST=['טיוטה','נשלחה','אושרה','נדחתה'];
+var SEED={
+projects:[{id:'p1',name:'לידים מקמפיין לדוגמה'},{id:'p2',name:'סדנאות והדרכות'},{id:'p3',name:'שירותי תוכן ונגישות'}],
+leads:[
+{id:'l1',p:'p1',name:'דנה כהן',co:'קרן אופק',phone:'',email:'dana@example.com',src:'שיחה עם נובה',stage:'משא ומתן',val:18000},
+{id:'l2',p:'p1',name:'יוסי לוי',co:'לוי ובניו',phone:'',email:'yossi@example.com',src:'טופס באתר',stage:'הצעת מחיר',val:9500},
+{id:'l3',p:'p1',name:'מיכל ברק',co:'סטודיו ברק',phone:'',email:'michal@example.com',src:'שיחה עם נובה',stage:'חדש',val:6000},
+{id:'l4',p:'p2',name:'עומר שגיא',co:'ארגון לדוגמה',phone:'',email:'omer@example.com',src:'הפניה',stage:'בקשר',val:12000},
+{id:'l5',p:'p2',name:'נועה אדלר',co:'מרכז קהילתי',phone:'',email:'noa@example.com',src:'הרצאה',stage:'נסגר – זכייה',val:7500},
+{id:'l6',p:'p2',name:'רן מזרחי',co:'חברת ביטוח',phone:'',email:'ran@example.com',src:'לינקדאין',stage:'נסגר – הפסד',val:15000},
+{id:'l7',p:'p3',name:'שירה פרידמן',co:'עמותת נגיש',phone:'',email:'shira@example.com',src:'שיחה עם נובה',stage:'הצעת מחיר',val:11000},
+{id:'l8',p:'p3',name:'אבי דנינו',co:'רשת חנויות',phone:'',email:'avi@example.com',src:'טופס באתר',stage:'בקשר',val:20000},
+{id:'l9',p:'p3',name:'ליאת רוזן',co:'מכללה',phone:'',email:'liat@example.com',src:'הפניה',stage:'חדש',val:8000}],
+calls:[
+{id:'c1',l:'l1',d:'2026-11-26',t:'שיחת טלפון',s:'דנה מעוניינת בחבילה שנתית. ביקשה להוריד מחיר ב־10%.'},
+{id:'c2',l:'l1',d:'2026-11-20',t:'שיחה עם נובה',s:'הציגה את צורכי הארגון ותקציב משוער.'},
+{id:'c3',l:'l2',d:'2026-11-27',t:'אימייל',s:'נשלחו שאלות הבהרה לפני הצעה.'},
+{id:'c4',l:'l4',d:'2026-11-25',t:'שיחת טלפון',s:'פגישת היכרות נקבעה לשבוע הבא.'},
+{id:'c5',l:'l7',d:'2026-11-28',t:'שיחה עם נובה',s:'שאלה על התאמת תוכן לקהלים עם מוגבלויות.'},
+{id:'c6',l:'l5',d:'2026-11-15',t:'פגישה',s:'סגרנו סדנה לשלושה מפגשים.'}],
+quotes:[
+{id:'q1',l:'l1',title:'חבילת תוכן שנתית',amt:18000,st:'נשלחה',d:'2026-11-24'},
+{id:'q2',l:'l2',title:'קמפיין חודשי',amt:9500,st:'טיוטה',d:'2026-11-27'},
+{id:'q3',l:'l5',title:'סדנה – 3 מפגשים',amt:7500,st:'אושרה',d:'2026-11-10'},
+{id:'q4',l:'l7',title:'התאמת תוכן נגיש',amt:11000,st:'נשלחה',d:'2026-11-28'},
+{id:'q5',l:'l6',title:'הדרכה ארגונית',amt:15000,st:'נדחתה',d:'2026-11-05'}],
+tasks:[
+{id:'t1',l:'l1',title:'לשלוח הצעה מעודכנת עם הנחה',due:'2026-11-30',done:false},
+{id:'t2',l:'l2',title:'להתקשר ולוודא קבלת שאלות',due:'2026-11-27',done:false},
+{id:'t3',l:'l3',title:'שיחת היכרות ראשונה',due:'2026-12-01',done:false},
+{id:'t4',l:'l4',title:'להכין מצגת לפגישה',due:'2026-12-03',done:false},
+{id:'t5',l:'l7',title:'מעקב אחרי ההצעה',due:'2026-12-02',done:false},
+{id:'t6',l:'l8',title:'לקבוע פגישה',due:'2026-11-28',done:false},
+{id:'t7',l:'l5',title:'לשלוח חשבונית',due:'2026-11-18',done:true}]};
+var KEY='crm-v2',OLD='crm-demo-v1',GEN='general';
+var MAP={p1:GEN,p2:'pr_story',p3:'pr_read'};
+function mkP(id,name){return{id:id,name:name,arch:false,comm:{rate:null,ok:false}}}
+function PR0(){return[mkP('pr_read','קמפיין קריאה לדוגמה'),mkP('pr_story','פרויקט תוכן לדוגמה'),mkP(GEN,'מכירות כלליות')]}
+function conv(s){var cl=[],seen={};
+s.leads.forEach(function(l){var k=(l.co||l.name).toLowerCase();if(!seen[k]){seen[k]='c_'+l.id;cl.push({id:seen[k],co:l.co||l.name,contact:l.name,phone:l.phone,email:l.email,demo:true})}
+l.cid=seen[k];l.p=MAP[l.p]||l.p;l.est=l.val==null?null:l.val;delete l.val;l.list=null;l.signed=null;l.paid=null;l.terms='';l.demo=true});
+['calls','quotes','tasks'].forEach(function(k){s[k].forEach(function(x){x.demo=true})});s.clients=cl;return s}
+function fresh(){var s=conv(JSON.parse(JSON.stringify(SEED)));
+s.leads.push({id:'l10',cid:'c_l1',p:'pr_story',name:'דנה כהן',co:'קרן אופק',phone:'',email:'dana@example.com',src:'שיחה עם נובה',stage:'חדש',est:null,list:null,signed:null,paid:null,terms:'',demo:true});
+s.projects=PR0();s.hist=[];s.cfg={vat:null};s.mode='demo';exDemo(s);return s}
+function load(){return fresh()}
+var S=load(),V='dash',P='all',OPEN=null,RM=TODAY.slice(0,7),RY=TODAY.slice(0,4);
+(function(){if(S.cfg.v3)return;S.cfg.v3=true;if(S.cfg.vat==null){S.cfg.vat=18;S.hist.unshift({id:uid(),ts:new Date().toLocaleString('he-IL'),l:'',what:'שיעור מע״מ',o:null,n:'18%',demo:D()})}S.projects.forEach(function(p){if(p.comm.rate==null){p.comm.rate=10;p.comm.ok=true;S.hist.unshift({id:uid(),ts:new Date().toLocaleString('he-IL'),l:'',what:'עמלה – '+p.name,o:null,n:'10%',demo:D()})}});try{void 0}catch(x){}})();
+(function(){if(!S.cfg.v4)exDemo(S);save()})();
+function save(){try{void 0}catch(x){}}
+function E(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function money(n){return n==null?'—':Number(n).toLocaleString('he-IL')+' ₪'}
+function num(v){v=String(v).trim();return v===''||isNaN(v)?null:Number(v)}
+function sh(v){return v==null||v===''?'ריק':typeof v==='number'?money(v):E(v)}
+function dt(d){return d.split('-').reverse().join('.')}
+function uid(){return 'x'+Date.now()+Math.floor(Math.random()*999)}
+function lead(id){return S.leads.find(x=>x.id===id)||{}}
+function client(id){return S.clients.find(x=>x.id===id)||{}}
+function pname(id){return (S.projects.find(x=>x.id===id)||{}).name||'ללא פרויקט'}
+function D(){return true}
+function vis(x){return !!x.demo===D()}
+function FL(){return S.leads.filter(l=>vis(l)&&(P==='all'||l.p===P))}
+function FC(a){return a.filter(x=>{var l=lead(x.l);return vis(x)&&l.id&&(P==='all'||l.p===P)})}
+function isOpen(st){return STAGES.indexOf(st)<4}
+function opts(arr,sel){return arr.map(a=>'<option'+(a===sel?' selected':'')+'>'+E(a)+'</option>').join('')}
+function popt(sel){return S.projects.filter(p=>!p.arch||p.id===sel).map(p=>`<option value="${p.id}"${p.id===sel?' selected':''}>${E(p.name)}</option>`).join('')}
+function stCls(s){return s==='נסגר – זכייה'?'st-w':s==='נסגר – הפסד'?'st-l':''}
+function val(id){var x=document.getElementById(id);return x?x.value.trim():''}
+function logH(l,what,o,n){if(o===n||(o==null&&n==='')||(o===''&&n==null))return;S.hist.unshift({id:uid(),ts:new Date().toLocaleString('he-IL'),l:l,what:what,o:o,n:n,demo:D()})}
+function pidOf(sel,nw){var n=val(nw);if(!n)return val(sel);var p=S.projects.find(x=>x.name.toLowerCase()===n.toLowerCase());if(p){p.arch=false;return p.id}p=mkP(uid(),n);S.projects.push(p);return p.id}
+function sum(a,f){var k=a.filter(x=>f(x)!=null);return{t:k.reduce((s,x)=>s+f(x),0),n:k.length}}
+function card(l,v,n,c){return `<div class="stat"><b class="${c||''}">${v}</b><span>${l}</span><small class="note" style="display:block">${n||''}</small></div>`}
+function pform(a,sel){return `<label>פרויקט<select id="${a}-s">${popt(sel)}</select></label><label>או פרויקט חדש<input id="${a}-n" placeholder="שם פרויקט חדש"></label>`}
+
+function dash(){
+var L=FL(),act=L.filter(l=>isOpen(l.stage)),won=L.filter(l=>l.stage==='נסגר – זכייה');
+var Q=FC(S.quotes).filter(q=>q.st==='נשלחה'&&isOpen(lead(q.l).stage));
+var qs=sum(Q,q=>q.amt),sg=sum(L,l=>l.signed),pd=sum(L,l=>l.paid),wm=won.filter(l=>l.signed==null).length;
+var T=FC(S.tasks).filter(t=>!t.done).sort((a,b)=>a.due<b.due?-1:1),od=T.filter(t=>t.due<TODAY).length;
+var mx=Math.max.apply(null,STAGES.map(s=>L.filter(l=>l.stage===s).length).concat([1]));
+var bars=STAGES.map(s=>{var n=L.filter(l=>l.stage===s).length;return `<div class="bar"><span>${s}</span><i style="width:${n/mx*100}%"></i><em>${n}</em></div>`}).join('');
+var vr=S.cfg.vat,r2=x=>Math.round(x*100)/100;
+var vt=vr==null?'שיעור מע״מ לא הוגדר (אפשר להגדיר בלשונית ״הגדרות ופרויקטים״).':!sg.n?'אין עדיין עסקאות חתומות עם סכום.':`מע״מ (${vr}%) על עסקאות חתומות: ${money(r2(sg.t*vr/100))} · סה״כ כולל מע״מ: ${money(r2(sg.t*(1+vr/100)))}`;
+var cm=S.projects.filter(p=>!p.arch&&(P==='all'||p.id===P)).map(p=>{var c=p.comm;if(c.rate==null||!c.ok)return `<div class="li">${E(p.name)}<small>שיעור עמלה לא הוגדר או לא אושר – לא חושב</small></div>`;var s=sum(L.filter(l=>l.p===p.id),l=>l.signed);return `<div class="li">${E(p.name)}: ${s.n?money(r2(s.t*c.rate/100)):'—'}<small>${c.rate}% מהסכומים החתומים, לפני מע״מ</small></div>`}).join('');
+var calls=FC(S.calls).sort((a,b)=>a.d<b.d?1:-1).slice(0,5).map(c=>`<div class="li"><b>${E(lead(c.l).name)}</b> · ${E(c.t)}<small>${dt(c.d)} – ${E(c.s)}</small></div>`).join('')||'<div class="empty">אין עדיין שיחות. פתחי כרטיס ליד כדי להוסיף.</div>';
+var tk=T.slice(0,5).map(t=>`<div class="li"><span class="${t.due<TODAY?'over':''}">${dt(t.due)}${t.due<TODAY?' (באיחור)':''}</span> – ${E(t.title)}<small>${E(lead(t.l).name)} · ${E(pname(lead(t.l).p))}</small></div>`).join('')||'<div class="empty">אין משימות פתוחות.</div>';
+return `<div class="stats">${card('לידים פעילים',act.length)}${card('הצעות שנשלחו (פתוחות)',money(qs.n?qs.t:null),qs.n+' עם סכום, '+(Q.length-qs.n)+' ללא סכום')}${card('עסקאות חתומות',money(sg.n?sg.t:null),sg.n+' עם סכום'+(wm?', '+wm+' עסקאות שנסגרו ללא סכום':''))}${card('תשלומים שהתקבלו',money(pd.n?pd.t:null),pd.n+' עם סכום')}${card('משימות באיחור',od,'',od?'over':'')}</div>
+<p class="note">כל הסכומים לפני מע״מ. שדה ריק נחשב לא ידוע ולא נספר כאפס.</p>
+<div class="panel"><h2>צנרת לפי שלב (מספר לידים)</h2>${bars}</div>
+<div class="grid2"><div class="panel"><h2>מע״מ</h2><div>${vt}</div></div><div class="panel"><h2>עמלות</h2>${cm||'<div class="empty">אין פרויקטים פעילים.</div>'}${ctot()}</div></div>
+<div class="grid2"><div class="panel"><h2>משימות קרובות</h2>${tk}</div><div class="panel"><h2>שיחות אחרונות</h2>${calls}</div></div>`}
+
+function leadsV(){
+var cl=S.clients.filter(vis).map(c=>`<option value="${E(c.co)}">`).join('');
+var rows=FL().map(l=>`<tr class="row" data-act="open" data-id="${l.id}"><td><b>${E(l.name)}</b></td><td>${E(client(l.cid).co||l.co)}</td><td>${E(pname(l.p))}</td><td>${E(l.src)}</td><td><select data-act="stage" data-id="${l.id}" aria-label="שלב">${opts(STAGES,l.stage)}</select></td><td>${money(l.signed)}</td>${D()?`<td>${money(l.est)}</td>`:''}</tr>`).join('');
+return `<div class="panel"><h2>הוספת ליד חדש</h2><div class="form"><label>שם איש קשר<input id="nl-n"></label><label>חברה<input id="nl-c" list="cl" placeholder="לקוח קיים או חדש"></label><datalist id="cl">${cl}</datalist><label>טלפון<input id="nl-p" dir="ltr"></label>${pform('lp',P==='all'?GEN:P)}<button class="btn" data-act="addLead">הוספת ליד</button></div><p class="note">לקוח קיים מזוהה לפי שם החברה, ולא נוצר לו כרטיס כפול. סכומים מזינים בכרטיס הליד, ושם אפשר להשאיר אותם ריקים.</p></div>
+<div class="panel tw"><table><thead><tr><th>שם</th><th>חברה</th><th>פרויקט</th><th>מקור</th><th>שלב</th><th>עסקה חתומה</th>${D()?'<th>שווי משוער (דוגמה)</th>':''}</tr></thead><tbody>${rows||'<tr><td colspan="7" class="empty">אין לידים להצגה. הוסיפי ליד בטופס למעלה.</td></tr>'}</tbody></table></div>`}
+
+function dealsV(){return '<div class="kan">'+STAGES.slice(1).map(s=>{var f=FL().filter(l=>l.stage===s);
+return `<div class="col"><h3>${s} (${f.length})</h3>`+f.map(l=>`<button class="card" data-act="open" data-id="${l.id}"><b>${E(l.name)}</b><small>${E(client(l.cid).co||l.co)} · ${E(pname(l.p))}</small><span class="${stCls(s)}">${money(l.signed)}</span></button>`).join('')+'</div>'}).join('')+'</div>'}
+
+function tasksV(){var T=FC(S.tasks).sort((a,b)=>a.done-b.done||(a.due<b.due?-1:1));
+return '<div class="panel"><h2>משימות מעקב</h2>'+(T.map(t=>`<div class="li"><label><input type="checkbox" data-act="toggle" data-id="${t.id}"${t.done?' checked':''}> <span class="${t.done?'done':''}">${E(t.title)}</span></label><small><span class="${!t.done&&t.due<TODAY?'over':''}">${dt(t.due)}${!t.done&&t.due<TODAY?' – באיחור':''}</span> · ${E(lead(t.l).name)} · ${E(pname(lead(t.l).p))}</small></div>`).join('')||'<div class="empty">אין משימות.</div>')+'</div>'}
+
+function quotesV(){var Q=FC(S.quotes).sort((a,b)=>a.d<b.d?1:-1);
+return `<div class="panel tw"><h2>הצעות מחיר (הצעה שנשלחה)</h2><table><thead><tr><th>ליד</th><th>פרויקט</th><th>הצעה</th><th>סכום לפני מע״מ</th><th>תאריך</th><th>סטטוס</th></tr></thead><tbody>${Q.map(q=>`<tr><td>${E(lead(q.l).name)}</td><td>${E(pname(lead(q.l).p))}</td><td>${E(q.title)}</td><td><input class="mini" type="number" min="0" step="any" data-act="qamt" data-id="${q.id}" value="${q.amt==null?'':q.amt}" placeholder="ריק" aria-label="סכום"></td><td>${dt(q.d)}</td><td><select data-act="qst" data-id="${q.id}" aria-label="סטטוס">${opts(QST,q.st)}</select></td></tr>`).join('')||'<tr><td colspan="6" class="empty">אין הצעות. אפשר להוסיף מתוך כרטיס ליד.</td></tr>'}</tbody></table></div>`}
+
+function setV(){
+var pr=S.projects.map(p=>`<div class="pr${p.arch?' arch':''}"><input data-act="pname" data-id="${p.id}" value="${E(p.name)}" aria-label="שם פרויקט"><input class="mini" type="number" min="0" step="any" placeholder="עמלה %" data-act="prate" data-id="${p.id}" value="${p.comm.rate==null?'':p.comm.rate}" aria-label="שיעור עמלה"><label><input type="checkbox" data-act="pok" data-id="${p.id}"${p.comm.ok?' checked':''}> שיעור מאושר</label><button class="btn ghost" data-act="arch" data-id="${p.id}">${p.arch?'שחזור מהארכיון':'העברה לארכיון'}</button></div>`).join('');
+var h=S.hist.filter(vis).slice(0,40).map(x=>`<div class="li">${E(x.what)}: ${sh(x.o)} ← ${sh(x.n)}<small>${E(x.ts)} · ${x.l?E(lead(x.l).name):'הגדרה כללית'}</small></div>`).join('')||'<div class="empty">עדיין אין שינויים.</div>';
+return `<div class="panel"><h2>פרויקטים</h2><div class="form"><label>שם פרויקט חדש<input id="np-n"></label><button class="btn" data-act="addProj">הוספת פרויקט</button></div><p class="note">שינוי שם חל על כל הרשומות. פרויקט בארכיון נעלם מהרשימות לבחירה, וכל הנתונים שלו נשמרים. עמלה נחשבת רק כשמוגדר שיעור וגם סומן ״מאושר״.</p>${pr}</div>
+<div class="panel"><h2>מע״מ</h2><div class="form"><label>שיעור מע״מ (%)<input class="mini" type="number" min="0" step="any" data-act="vat" value="${S.cfg.vat==null?'':S.cfg.vat}" placeholder="לא הוגדר"></label></div><p class="note">כל הסכומים במערכת מוזנים לפני מע״מ. המע״מ מוצג בנפרד, ורק אחרי שהוגדר שיעור.</p></div>
+<div class="panel"><h2>היסטוריית שינויים במחירים ובתנאים</h2>${h}</div>`}
+
+function cmx(l){var c=(S.projects.find(x=>x.id===l.p)||{}).comm;if(!c||c.rate==null||!c.ok)return '<div class="note">עמלה: שיעור לא הוגדר או לא אושר בפרויקט הזה.</div>';if(l.signed==null)return '';return `<div style="margin-top:6px;padding:8px 10px;border:1px solid var(--ac);border-radius:8px">העמלה שלך (${c.rate}% מהסכום לפני מע״מ, ללא רכיב המע״מ): <b>${money(Math.round(l.signed*c.rate)/100)}</b></div>`}
+function ctot(){var t=0,n=0;FL().forEach(l=>{var c=(S.projects.find(x=>x.id===l.p)||{}).comm;if(c&&c.rate!=null&&c.ok&&l.signed!=null){t+=l.signed*c.rate/100;n++}});return n?`<div class="li"><b>סה״כ עמלות: ${money(Math.round(t*100)/100)}</b><small>${n} עסקאות חתומות, לפני מע״מ</small></div>`:''}
+var HM=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+function pad(n){return n<10?'0'+n:''+n}
+function exDemo(s){s.cfg.v4=true;[['2026-10-01','לקוח הדגמה א׳',6000],['2026-11-01','לקוח הדגמה ב׳',6300]].forEach(function(x){var c={id:uid(),co:x[1],contact:x[1],phone:'',email:'',demo:true};s.clients.push(c);s.leads.push({id:uid(),cid:c.id,p:GEN,name:x[1],co:x[1],phone:'',email:'',src:'דוגמה לבדיקה',stage:'נסגר – זכייה',est:null,list:null,signed:x[2],paid:null,terms:'',closed:x[0],paidOn:null,commOn:null,demo:true})})}
+function cmOf(l){var c=(S.projects.find(x=>x.id===l.p)||{}).comm;return c&&c.rate!=null&&c.ok&&l.signed!=null?Math.round(l.signed*c.rate)/100:null}
+function ag(a){var s=sum(a,l=>l.signed),c=sum(a,cmOf);return{n:a.length,s:s.n?s.t:null,c:c.n?Math.round(c.t*100)/100:null,ms:a.length-s.n,mc:s.n-c.n}}
+function repV(){
+var W=FL().filter(l=>l.stage==='נסגר – זכייה'),dated=W.filter(l=>l.closed),nod=W.length-dated.length;
+var yrs={};yrs[TODAY.slice(0,4)]=1;yrs[RY]=1;dated.forEach(l=>{yrs[l.closed.slice(0,4)]=1});var ys=Object.keys(yrs).sort().reverse();
+var M=dated.filter(l=>l.closed.slice(0,7)===RM),a=ag(M),mn=(HM[+RM.slice(5,7)-1]||'')+' '+RM.slice(0,4);
+var cp=sum(M.filter(l=>l.commOn),cmOf),cw=sum(M.filter(l=>!l.commOn),cmOf),vr=S.cfg.vat,r2=x=>Math.round(x*100)/100;
+var rows=M.sort((x,y)=>x.closed<y.closed?-1:1).map(l=>`<tr class="row" data-act="open" data-id="${l.id}"><td>${dt(l.closed)}</td><td>${E(client(l.cid).co||l.co)}</td><td>${E(pname(l.p))}</td><td>${money(l.signed)}</td><td>${money(cmOf(l))}</td><td>${l.paidOn?dt(l.paidOn):'—'}</td><td>${l.commOn?dt(l.commOn):'—'}</td></tr>`).join('');
+var yr=[];for(var i=1;i<=12;i++){var k=RY+'-'+pad(i);yr.push(ag(dated.filter(l=>l.closed.slice(0,7)===k)))}
+var mxs=Math.max.apply(null,yr.map(r=>r.s||0).concat([1]));
+var yrows=yr.map((r,i)=>{var pv=i?yr[i-1].s:null,d=pv&&r.s!=null?Math.round((r.s-pv)/pv*100):null;return `<tr><td>${HM[i]}</td><td>${r.n}</td><td>${money(r.s)}</td><td>${money(r.c)}</td><td>${d==null?'—':(d>0?'+':'')+d+'%'}</td><td style="min-width:90px"><i class="rb" style="width:${(r.s||0)/mxs*100}%"></i></td></tr>`}).join('');
+var yt=ag(dated.filter(l=>l.closed.slice(0,4)===RY));
+var all=ys.map(y=>{var g=ag(dated.filter(l=>l.closed.slice(0,4)===y));return `<tr><td>${y}</td><td>${g.n}</td><td>${money(g.s)}</td><td>${money(g.c)}</td></tr>`}).join('');
+var vt=vr!=null&&a.s!=null?` · מע״מ ${vr}%: ${money(r2(a.s*vr/100))} · סה״כ כולל מע״מ: ${money(r2(a.s*(100+vr)/100))}`:'';
+var cl=S.clients.filter(vis).map(c=>`<option value="${E(c.co)}">`).join('');
+return `<div class="panel"><h2>${P==='all'?'כלל פעילות המכירות':E(pname(P))}</h2><div class="form"><label>חודש<input type="month" data-act="rm" value="${RM}"></label><label>שנה לסיכום<select data-act="ry">${ys.map(y=>`<option${y===RY?' selected':''}>${y}</option>`).join('')}</select></label></div><p class="note">עסקה נכנסת לדוח אוטומטית כשהשלב שלה הוא ״נסגר – זכייה״ ויש לה תאריך סגירה. הסינון לפי פרויקט נמצא בראש המסך.${nod?' '+nod+' עסקאות שנסגרו ללא תאריך סגירה לא נכללות. פתחי את הכרטיס והזיני תאריך.':''}</p></div>
+<div class="stats">${card('עסקאות שנסגרו',a.n)}${card('מכירות לפני מע״מ',money(a.s),(a.ms?a.ms+' עסקאות ללא סכום':'')+vt)}${card('עמלות',money(a.c),a.mc?a.mc+' עסקאות ללא עמלה (שיעור לא מאושר)':'לפי השיעור המאושר בכל פרויקט')}${card('עמלות ששולמו',money(cp.n?cp.t:null),'ממתינות לתשלום: '+money(cw.n?r2(cw.t):null))}</div>
+<div class="panel tw"><h2>עסקאות ${mn}</h2><table><thead><tr><th>תאריך סגירה</th><th>לקוח</th><th>פרויקט</th><th>סכום לפני מע״מ</th><th>עמלה</th><th>קבלת תשלום</th><th>תשלום עמלה</th></tr></thead><tbody>${rows||'<tr><td colspan="7" class="empty">אין עסקאות שנסגרו בחודש הזה.</td></tr>'}</tbody></table></div>
+<div class="panel tw"><h2>סיכום שנתי ${RY} והשוואה בין חודשים</h2><table><thead><tr><th>חודש</th><th>עסקאות</th><th>מכירות לפני מע״מ</th><th>עמלות</th><th>שינוי מהחודש הקודם</th><th></th></tr></thead><tbody>${yrows}<tr><td><b>סה״כ ${RY}</b></td><td><b>${yt.n}</b></td><td><b>${money(yt.s)}</b></td><td><b>${money(yt.c)}</b></td><td></td><td></td></tr></tbody></table></div>
+<div class="panel tw"><h2>השוואה בין שנים</h2><table><thead><tr><th>שנה</th><th>עסקאות</th><th>מכירות לפני מע״מ</th><th>עמלות</th></tr></thead><tbody>${all}</tbody></table></div>
+<div class="panel"><h2>הזנת עסקה היסטורית</h2><div class="form"><label>לקוח<input id="hc" list="cl2" placeholder="שם החברה"></label><datalist id="cl2">${cl}</datalist><label>תאריך סגירה בפועל<input id="hd" type="date"></label><label>סכום לפני מע״מ<input id="ha" type="number" min="0" step="any" placeholder="ריק"></label>${pform('hp',P==='all'?GEN:P)}<button class="btn" data-act="addHist">הוספת עסקה</button></div><p class="note">העסקה נרשמת כ״נסגר – זכייה״ ומשויכת לחודש של תאריך הסגירה. העמלה מחושבת לבד לפי הפרויקט. אפשר להשאיר סכום ריק ולהשלים אחר כך בכרטיס.</p></div>`}
+function modal(){var l=lead(OPEN);if(!l.id)return '';var c=client(l.cid),vr=S.cfg.vat;
+var C=S.calls.filter(x=>x.l===l.id).sort((a,b)=>a.d<b.d?1:-1),Q=S.quotes.filter(x=>x.l===l.id),T=S.tasks.filter(x=>x.l===l.id);
+var oth=S.leads.filter(x=>x.cid===l.cid&&x.id!==l.id&&vis(x)),H=S.hist.filter(x=>x.l===l.id);
+var vl=vr!=null&&l.signed!=null?`<div class="note">מע״מ ${vr}%: ${money(Math.round(l.signed*vr)/100)} · סה״כ כולל מע״מ: ${money(Math.round(l.signed*(100+vr))/100)}</div>`:'';
+return `<div class="ov" data-act="close"><div class="md" role="dialog" aria-label="כרטיס ליד"><div class="top"><div><h2 style="font-size:21px;margin:0">${E(l.name)}</h2><span class="chip">${E(pname(l.p))}</span> ${l.demo?'<span class="chip warn">דוגמה</span>':''}</div><button class="btn ghost" data-act="close">סגירה</button></div>
+<div class="panel" style="margin-top:12px"><h2>פרטים</h2><div>${E(c.co||l.co)} · <span dir="ltr">${E(l.phone)}</span> · <span dir="ltr">${E(l.email)}</span></div><div>מקור: ${E(l.src)} · שלב: <b class="${stCls(l.stage)}">${E(l.stage)}</b></div>
+<div class="form" style="margin-top:10px">${pform('sp',l.p)}<button class="btn ghost" data-act="setProj">שינוי פרויקט</button></div></div>
+<div class="panel"><h2>הלקוח בפרויקטים נוספים</h2>${oth.map(x=>`<button class="btn ghost" style="margin:0 0 6px 6px" data-act="open" data-id="${x.id}">${E(pname(x.p))} · ${E(x.stage)}</button>`).join('')||'<div class="empty">הלקוח הזה משויך כרגע רק לפרויקט אחד.</div>'}
+<div class="form" style="margin-top:8px">${pform('ao',GEN)}<button class="btn" data-act="addOpp">הוספת הזדמנות בפרויקט</button></div><p class="note">אותו כרטיס לקוח, הזדמנות והיסטוריה נפרדות לכל פרויקט.</p></div>
+<div class="panel"><h2>מחירים ותנאים (לפני מע״מ)</h2><div class="form"><label>מחיר מחירון<input id="ml" type="number" min="0" step="any" value="${l.list==null?'':l.list}" placeholder="ריק"></label><label>עסקה חתומה<input id="ms" type="number" min="0" step="any" value="${l.signed==null?'':l.signed}" placeholder="ריק"></label><label>תשלום שהתקבל<input id="mp" type="number" min="0" step="any" value="${l.paid==null?'':l.paid}" placeholder="ריק"></label><label>תאריך סגירה<input id="mcl" type="date" value="${l.closed||''}"></label><label>מועד קבלת תשלום<input id="mpd" type="date" value="${l.paidOn||''}"></label><label>מועד תשלום עמלה<input id="mcd" type="date" value="${l.commOn||''}"></label></div>
+<label class="form" style="display:block;margin-top:8px"><span class="note">תנאים מסחריים</span><textarea id="mt" rows="2" style="width:100%">${E(l.terms)}</textarea></label>${vl}${cmx(l)}<p class="note">״הצעה שנשלחה״ נקבעת בהצעות המחיר למטה. שדה ריק = לא ידוע.</p><button class="btn" data-act="saveMoney">שמירת מחירים ותנאים</button>${l.est!=null?`<div class="note">שווי משוער (דוגמה בלבד): ${money(l.est)}</div>`:''}</div>
+<div class="panel"><h2>היסטוריית שיחות</h2>${C.map(x=>`<div class="li"><b>${E(x.t)}</b> · ${dt(x.d)}<small>${E(x.s)}</small></div>`).join('')||'<div class="empty">עדיין אין שיחות.</div>'}
+<div class="form" style="margin-top:10px"><label>סוג<select id="nc-t">${opts(['שיחת טלפון','שיחה עם נובה','אימייל','פגישה'],'')}</select></label><label style="flex:1">סיכום<input id="nc-s"></label><button class="btn" data-act="addCall">שמירת שיחה</button></div></div>
+<div class="panel"><h2>הצעות מחיר</h2>${Q.map(x=>`<div class="li">${E(x.title)} – ${money(x.amt)}<small>${E(x.st)} · ${dt(x.d)}</small></div>`).join('')||'<div class="empty">עדיין אין הצעות.</div>'}
+<div class="form" style="margin-top:10px"><label style="flex:1">שם ההצעה<input id="nq-t"></label><label>סכום (אפשר להשאיר ריק)<input id="nq-a" type="number" min="0" step="any"></label><button class="btn" data-act="addQuote">הוספת הצעה</button></div></div>
+<div class="panel"><h2>משימות מעקב</h2>${T.map(x=>`<div class="li"><span class="${x.done?'done':''}">${E(x.title)}</span><small>${dt(x.due)}</small></div>`).join('')||'<div class="empty">אין משימות.</div>'}
+<div class="form" style="margin-top:10px"><label style="flex:1">משימה<input id="nt-t"></label><label>תאריך<input id="nt-d" type="date" value="${TODAY}"></label><button class="btn" data-act="addTask">הוספת משימה</button></div></div>
+<div class="panel"><h2>היסטוריית שינויים</h2>${H.slice(0,15).map(x=>`<div class="li">${E(x.what)}: ${sh(x.o)} ← ${sh(x.n)}<small>${E(x.ts)}</small></div>`).join('')||'<div class="empty">עדיין אין שינויים במחירים או בתנאים.</div>'}</div></div></div>`}
+
+function render(){
+var tabs=[['dash','לוח בקרה'],['rep','דוחות מכירות'],['leads','לידים'],['deals','עסקאות'],['quotes','הצעות מחיר'],['tasks','משימות ותזכורות'],['set','הגדרות ופרויקטים']];
+var body={dash:dash,rep:repV,leads:leadsV,deals:dealsV,quotes:quotesV,tasks:tasksV,set:setV}[V]();
+var act=S.projects.filter(p=>!p.arch),ar=S.projects.filter(p=>p.arch);
+var ban=D()?'<div class="ban demo">מצב הדגמה: כל הלקוחות, ההצעות והסכומים כאן לדוגמה בלבד ואינם נתוני אמת. הם מופרדים לגמרי מהנתונים האמיתיים.</div>':'<div class="ban real">נתונים אמיתיים: מוצג רק מה שהזנת. שדה ריק = לא ידוע (לא אפס), והלוח מחשב רק מנתונים שהוזנו.</div>';
+document.getElementById('app').innerHTML=`<header><div><h1>CRM – מערכת הדגמה לניהול מכירות</h1><span class="chip warn">Airtable: מנותק בגרסת ההדגמה</span></div><div class="form"><span class="chip">נתוני הדגמה בלבד</span><label>פרויקט<select data-act="proj"><option value="all">כל הפרויקטים</option>${act.map(p=>`<option value="${p.id}"${p.id===P?' selected':''}>${E(p.name)}</option>`).join('')}${ar.length?'<optgroup label="בארכיון">'+ar.map(p=>`<option value="${p.id}"${p.id===P?' selected':''}>${E(p.name)}</option>`).join('')+'</optgroup>':''}</select></label></div></header>${ban}<nav>${tabs.map(t=>`<button class="${V===t[0]?'on':''}" data-act="view" data-id="${t[0]}">${t[1]}</button>`).join('')}</nav>${body}${D()?'<p style="text-align:center"><button class="btn ghost" data-act="reset">איפוס נתוני ההדגמה בלבד</button></p>':''}${modal()}`}
+
+function bad(id){var x=document.getElementById(id);if(x)x.focus()}
+document.addEventListener('click',function(ev){
+var t=ev.target.closest('[data-act]');if(!t||t.tagName==='SELECT'||t.tagName==='INPUT')return;var a=t.dataset.act,id=t.dataset.id;
+if(a==='close'&&t.classList.contains('ov')&&ev.target!==t)return;
+if(a==='view'){V=id}
+else if(a==='open'){OPEN=id}
+else if(a==='close'){OPEN=null}
+else if(a==='reset'){var f=fresh();['clients','leads','calls','quotes','tasks'].forEach(k=>{S[k]=S[k].filter(x=>!x.demo).concat(f[k])});S.hist=S.hist.filter(x=>!x.demo);OPEN=null}
+else if(a==='addProj'){var n=val('np-n');if(!n){bad('np-n');return}if(!S.projects.some(p=>p.name.toLowerCase()===n.toLowerCase()))S.projects.push(mkP(uid(),n))}
+else if(a==='arch'){var p=S.projects.find(x=>x.id===id);p.arch=!p.arch;if(P===id&&p.arch)P='all'}
+else if(a==='addLead'){var n=val('nl-n');if(!n){bad('nl-n');return}var co=val('nl-c')||n,pi=pidOf('lp-s','lp-n');
+var c=S.clients.find(x=>vis(x)&&x.co.toLowerCase()===co.toLowerCase());if(!c){c={id:uid(),co:co,contact:n,phone:val('nl-p'),email:'',demo:D()};S.clients.push(c)}
+var ex=S.leads.find(x=>x.cid===c.id&&x.p===pi&&vis(x));if(ex){OPEN=ex.id}else S.leads.push({id:uid(),cid:c.id,p:pi,name:n,co:co,phone:val('nl-p'),email:'',src:'הוזן ידנית',stage:'חדש',est:null,list:null,signed:null,paid:null,terms:'',demo:D()})}
+else if(a==='addHist'){var co=val('hc'),d=val('hd'),am=num(val('ha'));if(!co){bad('hc');return}if(!d){bad('hd');return}var pi=pidOf('hp-s','hp-n');
+var c=S.clients.find(x=>vis(x)&&x.co.toLowerCase()===co.toLowerCase());if(!c){c={id:uid(),co:co,contact:co,phone:'',email:'',demo:D()};S.clients.push(c)}
+var hl={id:uid(),cid:c.id,p:pi,name:co,co:co,phone:'',email:'',src:'עסקה היסטורית',stage:'נסגר – זכייה',est:null,list:null,signed:am,paid:null,terms:'',closed:d,paidOn:null,commOn:null,demo:D()};S.leads.push(hl);logH(hl.id,'עסקה היסטורית – תאריך סגירה',null,dt(d));if(am!=null)logH(hl.id,'סכום עסקה חתומה',null,am);RM=d.slice(0,7);RY=d.slice(0,4)}
+else if(a==='setProj'){lead(OPEN).p=pidOf('sp-s','sp-n')}
+else if(a==='addOpp'){var l=lead(OPEN),pi=pidOf('ao-s','ao-n');var ex=S.leads.find(x=>x.cid===l.cid&&x.p===pi&&vis(x));
+if(ex){OPEN=ex.id}else{var nid=uid();S.leads.push({id:nid,cid:l.cid,p:pi,name:l.name,co:l.co,phone:l.phone,email:l.email,src:l.src,stage:'חדש',est:null,list:null,signed:null,paid:null,terms:'',demo:l.demo});OPEN=nid}}
+else if(a==='saveMoney'){var l=lead(OPEN);[['list','מחיר מחירון','ml'],['signed','סכום עסקה חתומה','ms'],['paid','תשלום שהתקבל','mp']].forEach(f=>{var n=num(val(f[2]));logH(l.id,f[1],l[f[0]]==null?null:l[f[0]],n);l[f[0]]=n});[['closed','תאריך סגירה','mcl'],['paidOn','מועד קבלת תשלום','mpd'],['commOn','מועד תשלום עמלה','mcd']].forEach(f=>{var v=val(f[2])||null;logH(l.id,f[1],l[f[0]]?dt(l[f[0]]):null,v?dt(v):null);l[f[0]]=v});var tm=val('mt');logH(l.id,'תנאים מסחריים',l.terms||'',tm);l.terms=tm}
+else if(a==='addCall'){var s=val('nc-s');if(!s){bad('nc-s');return}S.calls.push({id:uid(),l:OPEN,d:TODAY,t:val('nc-t'),s:s,demo:D()})}
+else if(a==='addQuote'){var q=val('nq-t');if(!q){bad('nq-t');return}var am=num(val('nq-a'));S.quotes.push({id:uid(),l:OPEN,title:q,amt:am,st:'טיוטה',d:TODAY,demo:D()});logH(OPEN,'הצעה חדשה: '+q,null,am)}
+else if(a==='addTask'){var k=val('nt-t');if(!k){bad('nt-t');return}S.tasks.push({id:uid(),l:OPEN,title:k,due:val('nt-d')||TODAY,done:false,demo:D()})}
+else return;
+save();render()});
+document.addEventListener('change',function(ev){
+var t=ev.target.closest('[data-act]');if(!t)return;var a=t.dataset.act,id=t.dataset.id,p=S.projects.find(x=>x.id===id);
+if(a==='rm'){RM=t.value||RM;RY=RM.slice(0,4)}else if(a==='ry'){RY=t.value}
+else if(a==='proj')P=t.value;
+else if(a==='stage'){var sl=lead(id);sl.stage=t.value;if(t.value==='נסגר – זכייה'&&!sl.closed){sl.closed=TODAY;logH(id,'תאריך סגירה',null,dt(TODAY))}}
+else if(a==='qst')S.quotes.find(x=>x.id===id).st=t.value;
+else if(a==='qamt'){var q=S.quotes.find(x=>x.id===id),n=num(t.value);logH(q.l,'סכום הצעה: '+q.title,q.amt,n);q.amt=n}
+else if(a==='toggle')S.tasks.find(x=>x.id===id).done=t.checked;
+else if(a==='pname'){if(t.value.trim())p.name=t.value.trim()}
+else if(a==='prate'){var n=num(t.value);logH('','עמלה – '+p.name,p.comm.rate==null?null:p.comm.rate+'%',n==null?null:n+'%');p.comm.rate=n;if(n==null)p.comm.ok=false}
+else if(a==='pok'){p.comm.ok=t.checked&&p.comm.rate!=null}
+else if(a==='vat'){var n=num(t.value);logH('','שיעור מע״מ',S.cfg.vat==null?null:S.cfg.vat+'%',n==null?null:n+'%');S.cfg.vat=n}
+else return;
+save();render()});
+render();
+</script>
+</body>
+</html>
